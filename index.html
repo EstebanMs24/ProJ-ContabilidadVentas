@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Control Ventas - Repostería</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="style.css"> -->
+   <link rel="stylesheet" href="/css.css">
+</head>
+<body>
+  <div id="diaSemanaHeader" class="dia-semana-header"></div>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo">🍰</span>
+        <div>
+          <div class="brand-name">Repostería • Control de Ventas</div>
+          <div class="brand-sub">Panel administrativo</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-item">
+          <small>Hora</small>
+          <div id="horaActual">--:--:--</div>
+        </div>
+
+        <div class="top-item">
+          <small>Ventas hoy</small>
+          <div id="contadorHoy">0</div>
+        </div>
+
+        <div class="top-item">
+          <small>Total día</small>
+          <div id="totalHoy">$0</div>
+        </div>
+
+        <div class="top-buttons">
+          <button id="btnAbrirRegistrar" class="btn primary">🎂 Registrar Venta</button>
+          <button id="btnAbrirCancelar" class="btn danger">❌ Cancelar Venta</button>
+          <button id="btnReiniciarDia" class="btn ghost">🔄 Reiniciar Día</button>
+          <button id="btnExportar" class="btn-exportar">📦 Exportar Datos</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main">
+    <section class="left">
+      <div class="month-nav">
+        <button id="prevMonth" class="nav-btn">‹</button>
+        <div id="monthLabel" class="month-label">Mes</div>
+        <button id="nextMonth" class="nav-btn">›</button>
+      </div>
+
+      <!-- BLOQUE DE DÍAS DE LA SEMANA MEJORADO -->
+      <div class="calendar-weekdays">
+        <div class="dia-semana">Lunes</div>
+        <div class="dia-semana">Martes</div>
+        <div class="dia-semana">Miércoles</div>
+        <div class="dia-semana">Jueves</div>
+        <div class="dia-semana">Viernas</div>
+        <div class="dia-semana">Sábado</div>
+        <div class="dia-semana">Domingo</div>
+      </div>
+
+      <!-- CALENDARIO -->
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <aside class="right">
+      <div class="panel">
+        <h3>📊 Resumen rápido</h3>
+        <p><strong>Mes:</strong> <span id="mesActualLabel">—</span></p>
+        <p><strong>Día seleccionado:</strong> <span id="diaSeleccionado">—</span></p>
+        <p><strong>Total mes:</strong> $<span id="totalMes">0</span></p>
+        <p><strong>Total día:</strong> $<span id="totalDia">0</span></p>
+        <p><strong>Ventas registradas hoy:</strong> <span id="ventasHoyCount">0</span></p>
+        
+        <!-- NUEVA SECCIÓN: Consultar Pedidos -->
+        <div class="consultar-pedidos">
+          <h4>🔍 Consultar Pedidos</h4>
+          <div class="pedido-controls">
+            <input type="date" id="fechaConsulta" class="fecha-consulta">
+            <button id="btnBuscarPedidos" class="btn small">Buscar</button>
+          </div>
+          <div id="listaPedidos" class="lista-pedidos">
+            <small>Selecciona una fecha para ver los pedidos</small>
+          </div>
+        </div>
+        
+        <hr>
+        <div class="mini-legend"><small>👇 Top y historial abajo</small></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL: Registrar Venta -->
+  <div id="modalRegistrar" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎯 Registrar venta</h2>
+        <button class="close" data-close="modalRegistrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p>📅 Fecha: <strong id="pv-fecha">—</strong></p>
+        
+        <!-- NUEVO: Campo para número de pedido -->
+        <div class="pedido-field">
+          <label for="numeroPedido">🔢 Número de Pedido:</label>
+          <input type="text" id="numeroPedido" placeholder="Ej: PED-001" maxlength="20">
+        </div>
+
+        <div class="cat-card">
+          <h4>🧁 Refrigeradas</h4>
+          <div id="pv-refrigerados" class="pv-categoria"></div>
+        </div>
+
+        <div class="cat-card">
+          <h4>🏠 Caseras</h4>
+          <div id="pv-caseros" class="pv-categoria"></div>
+        </div>
+
+        <div class="cat-card">
+          <h4>🎀 Accesorios</h4>
+          <div id="pv-accesorios" class="pv-categoria"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="registrarBtn" class="btn primary">✅ Registrar Venta</button>
+          <button class="btn ghost" data-close="modalRegistrar">❌ Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Cancelar / Anular -->
+  <div id="modalCancelar" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🚫 Cancelar venta (anular)</h2>
+        <button class="close" data-close="modalCancelar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p>Seleccione los ítems vendidos este día que desea anular (puede ajustar cantidades).</p>
+        <div id="cancel-list" class="cancel-list"></div>
+
+        <div class="modal-footer">
+          <button id="confirmarCancelar" class="btn danger">🗑️ Confirmar cancelación</button>
+          <button class="btn ghost" data-close="modalCancelar">❌ Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRUSEL INFERIOR -->
+  <section class="bottom-carousel">
+    <div class="carousel-container">
+      <div class="carousel-block">
+        <h4>🏆 Top 3 — Día</h4>
+        <div class="carousel-wrap">
+          <div class="carousel-track" id="carouselTopDia"></div>
+        </div>
+      </div>
+
+      <div class="carousel-block">
+        <h4>🏅 Top 3 — Mes</h4>
+        <div class="carousel-wrap">
+          <div class="carousel-track" id="carouselTopMes"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="historial-box" id="historialBox">
+      <h4>📋 Historial de ventas (día · hora · total)</h4>
+      <div id="historialList" class="historial-list"></div>
+    </div>
+  </section>
+
+  <!-- ALERTA VISUAL -->
+  <div id="alerta" class="alerta-visual hidden"></div>
+
+  <footer class="footer">
+    <small>Hecho por Esteban • Repostería 🍰</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

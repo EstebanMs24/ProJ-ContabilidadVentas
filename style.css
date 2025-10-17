@@ -1,0 +1,857 @@
+/* ============================
+   🎂 PALETA REPOSTERÍA DIVERTIDA
+   Colores dulces y vibrantes
+=============================== */
+:root {
+  --rosa-pastel: #FF9EB5;        /* Principal - como un frosting de fresa */
+  --amarillo-brillante: #FFD166;  /* Acento - como un glaseado de limón */
+  --lila-dulce: #C8A2C8;         /* Secundario - como uva caramelizada */
+  --verde-menta: #A0E7E5;        /* Fresco - como menta chocolatera */
+  --crema-suave: #FFF8F0;        /* Fondo general - color crema batida */
+  --chocolate: #5C4033;          /* Texto - color chocolate amargo */
+  --vainilla: #FDF6E3;           /* Fondos secundarios - color vainilla */
+  --sombra-dulce: 0 8px 25px rgba(255, 158, 181, 0.15);
+  --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ----------------------------
+   Estilos globales - Más divertidos
+----------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Comic Neue', 'Poppins', cursive, sans-serif;
+  background: var(--crema-suave);
+  color: var(--chocolate);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h2, h3, h4 {
+  margin: 0;
+  color: var(--chocolate);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+/* ----------------------------
+   Encabezado del día de la semana
+----------------------------- */
+.dia-semana-header {
+  background: linear-gradient(135deg, var(--rosa-pastel), var(--lila-dulce));
+  color: rgb(255, 255, 255);
+  text-align: center;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 0 0 20px 20px;
+  margin-bottom: 1rem;
+  box-shadow: var(--sombra-dulce);
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   Topbar - Más dulce y divertida
+----------------------------- */
+.topbar {
+  background: linear-gradient(135deg, var(--rosa-pastel), var(--amarillo-brillante));
+  color: rgb(0, 0, 0);
+  padding: 1rem;
+  box-shadow: var(--sombra-dulce);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-radius: 0 0 25px 25px;
+  margin: 0 1rem;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.logo {
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.brand-sub {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.top-item {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.top-item small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* ----------------------------
+   Botones - Más jugosos
+----------------------------- */
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  transition: var(--transicion);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(178, 48, 211, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn.primary {
+  background: var(--verde-menta);
+  color: var(--chocolate);
+  box-shadow: 0 4px 15px rgba(160, 231, 229, 0.3);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(160, 231, 229, 0.4);
+}
+
+.btn.danger {
+  background: #FF6B6B;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn.danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--chocolate);
+  border: 2px solid var(--chocolate);
+}
+
+.btn.ghost:hover {
+  background: var(--chocolate);
+  color: white;
+}
+
+.btn-exportar {
+  background: var(--amarillo-brillante);
+  border-radius: 12px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  color: var(--chocolate);
+  border: none;
+  box-shadow: 0 4px 15px rgba(186, 9, 240, 0.3);
+}
+
+.btn-exportar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 209, 102, 0.4);
+}
+
+/* ----------------------------
+   Layout principal - Calendario destacado
+----------------------------- */
+.main {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem;
+  flex: 1;
+}
+
+.left {
+  flex: 2;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--sombra-dulce);
+  padding: 1.5rem;
+  border: 3px solid var(--rosa-pastel);
+}
+
+.right {
+  flex: 1;
+}
+
+.panel {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--sombra-dulce);
+  border: 3px solid var(--verde-menta);
+}
+
+/* ----------------------------
+   Navegación del mes - Estilo calendario
+----------------------------- */
+.month-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  background: var(--vainilla);
+  padding: 1rem;
+  border-radius: 15px;
+  border: 2px dashed var(--lila-dulce);
+}
+
+.nav-btn {
+  background: var(--lila-dulce);
+  border: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  color: rgb(255, 255, 255);
+  transition: var(--transicion);
+}
+
+.nav-btn:hover {
+  background: var(--rosa-pastel);
+  transform: scale(1.1);
+}
+
+.month-label {
+  font-weight: 700;
+  color: var(--chocolate);
+  font-size: 1.3rem;
+}
+
+/* ----------------------------
+   Días de la semana - Estilo calendario
+----------------------------- */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-weekdays div {
+  padding: 0.8rem 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--lila-dulce), var(--rosa-pastel));
+  color: rgb(255, 255, 255);
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   Calendario - Estilo real
+----------------------------- */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.calendar-empty {
+  background: transparent;
+  border: 2px dashed #f0f0f0;
+  border-radius: 12px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+}
+
+.calendar-sunday {
+  background: #f8f8f8 !important;
+  color: #ccc !important;
+  border: 2px solid #f0f0f0 !important;
+  cursor: not-allowed !important;
+}
+
+.calendar-sunday:hover {
+  background: #f8f8f8 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.calendar div:not(.calendar-empty):not(.calendar-sunday) {
+  padding: 1rem 0;
+  border-radius: 15px;
+  background: var(--vainilla);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transicion);
+  border: 2px solid transparent;
+  position: relative;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar div:not(.calendar-empty):not(.calendar-sunday):hover {
+  background: var(--verde-menta);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.calendar .active {
+  background: linear-gradient(135deg, var(--rosa-pastel), var(--amarillo-brillante));
+  color: white;
+  border-color: var(--chocolate);
+  transform: scale(1.05);
+}
+
+/* Mini total en días */
+.calendar div > div:last-child {
+  font-size: 0.7rem;
+  margin-top: 0.3rem;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.2rem 0.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ----------------------------
+   Modales - Más dulces
+----------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 95%;
+  max-width: 900px;
+  box-shadow: var(--sombra-dulce);
+  max-height: 90vh;
+  overflow: auto;
+  border: 3px solid var(--rosa-pastel);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--vainilla);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-body {
+  padding-top: 1rem;
+}
+
+.close {
+  background: none;
+  border: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--chocolate);
+  transition: var(--transicion);
+}
+
+.close:hover {
+  color: var(--rosa-pastel);
+  transform: rotate(90deg);
+}
+
+/* ----------------------------
+   Campo Número de Pedido
+----------------------------- */
+.pedido-field {
+  background: var(--vainilla);
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border: 2px solid var(--amarillo-brillante);
+}
+
+.pedido-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--chocolate);
+}
+
+.pedido-field input {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 2px solid var(--lila-dulce);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ----------------------------
+   Sección Consultar Pedidos
+----------------------------- */
+.consultar-pedidos {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--lila-dulce);
+}
+
+.consultar-pedidos h4 {
+  color: var(--chocolate);
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+
+.pedido-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.fecha-consulta {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 2px solid var(--verde-menta);
+  font-family: inherit;
+}
+
+.btn.small {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.lista-pedidos {
+  max-height: 150px;
+  overflow-y: auto;
+  background: var(--vainilla);
+  border-radius: 8px;
+  padding: 0.8rem;
+}
+
+.pedido-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.pedido-item:last-child {
+  border-bottom: none;
+}
+
+.pedido-numero {
+  font-weight: 600;
+  color: var(--chocolate);
+}
+
+.pedido-total {
+  color: var(--rosa-pastel);
+  font-weight: 600;
+}
+
+/* ----------------------------
+   Categorías de productos
+----------------------------- */
+.cat-card {
+  background: var(--vainilla);
+  border-radius: 15px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--amarillo-brillante);
+}
+
+.cat-card h4 {
+  color: var(--chocolate);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.pv-categoria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.8rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: var(--transicion);
+  border: 1px solid #f0e6d2;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.product-info {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex: 1;
+}
+
+.qty-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.qty-controls button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 2px solid var(--lila-dulce);
+  background: transparent;
+  color: var(--chocolate);
+  font-weight: bold;
+  transition: var(--transicion);
+}
+
+.qty-controls button:hover {
+  background: var(--lila-dulce);
+  color: white;
+}
+
+.qty-controls input {
+  width: 60px;
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 2px solid var(--verde-menta);
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ----------------------------
+   Carrusel & Historial - Más divertido
+----------------------------- */
+.bottom-carousel {
+  background: linear-gradient(135deg, var(--vainilla), var(--amarillo-brillante));
+  padding: 1.5rem;
+  border-top: 4px solid var(--rosa-pastel);
+  margin-top: 1.5rem;
+  border-radius: 25px 25px 0 0;
+}
+
+.carousel-container {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.carousel-block {
+  flex: 1;
+  min-width: 280px;
+}
+
+.carousel-block h4 {
+  color: var(--chocolate);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.carousel-wrap {
+  overflow: hidden;
+  border-radius: 15px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1rem;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-card {
+  min-width: 200px;
+  background: white;
+  border-radius: 15px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  border: 2px solid var(--verde-menta);
+  transition: var(--transicion);
+}
+
+.carousel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.carousel-rank {
+  font-weight: 800;
+  color: var(--rosa-pastel);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.historial-box {
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: var(--sombra-dulce);
+  border: 2px solid var(--lila-dulce);
+}
+
+.historial-box h4 {
+  color: var(--chocolate);
+  margin-bottom: 1rem;
+}
+
+.historial-list {
+  max-height: 200px;
+  overflow: auto;
+}
+
+.historial-list div {
+  border-bottom: 2px dotted var(--vainilla);
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  transition: var(--transicion);
+}
+
+.historial-list div:hover {
+  background: var(--vainilla);
+  padding-left: 0.5rem;
+  border-radius: 8px;
+}
+
+/* ----------------------------
+   Alertas visuales - Más dulces
+----------------------------- */
+.alerta-visual {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  color: var(--chocolate);
+  padding: 1rem 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999;
+  border-left: 6px solid transparent;
+  font-weight: 600;
+}
+
+.alerta-visual.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.alerta-visual.ok {
+  border-left-color: var(--verde-menta);
+  background: linear-gradient(135deg, white, var(--verde-menta));
+}
+
+.alerta-visual.cancel {
+  border-left-color: #FF6B6B;
+  background: linear-gradient(135deg, white, #FF6B6B);
+  color: white;
+}
+
+/* ----------------------------
+   Footer
+----------------------------- */
+.footer {
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--lila-dulce), var(--rosa-pastel));
+  color: white;
+  font-weight: 600;
+  margin-top: auto;
+  border-radius: 25px 25px 0 0;
+}
+
+/* ----------------------------
+   Responsive
+----------------------------- */
+@media (max-width: 1024px) {
+  .main {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .right {
+    order: 2;
+  }
+  
+  .topbar-inner {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .top-controls {
+    justify-content: center;
+  }
+  
+  .calendar div {
+    min-height: 60px;
+    padding: 0.8rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .month-nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .top-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .pv-categoria {
+    grid-template-columns: 1fr;
+  }
+  
+  .carousel-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-weekdays div {
+    font-size: 0.8rem;
+    padding: 0.6rem 0;
+  }
+  
+  .calendar div {
+    min-height: 50px;
+    padding: 0.6rem 0;
+    font-size: 0.9rem;
+  }
+  
+  .modal-card {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  
+  .product-card {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+  
+  .qty-controls {
+    justify-content: center;
+  }
+}
+
+/* Efectos especiales para elementos interactivos */
+.calendar div, .product-card, .carousel-card, .btn {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vainilla);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lila-dulce);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rosa-pastel);
+}
